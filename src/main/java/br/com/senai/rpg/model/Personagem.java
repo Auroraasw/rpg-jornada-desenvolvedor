@@ -10,24 +10,54 @@ public class Personagem {
     private int nivel = 1;
     private int moedas = 0;
 
-    public Personagem(String nome) { this.nome = nome; }
+    public Personagem(String nome) {
+        this.nome = nome;
+    }
 
     public void receberDano(int dano) {
-        if(defendendo){
+        if (defendendo) {
             vida = Math.max(0, vida - Math.max(0, dano - defesa));
             defendendo = false;
         } else {
             vida = Math.max(0, vida - Math.max(0, dano));
         }
     }
-    public void curar(int quantidade) { vida = Math.min(vidaMaxima, vida + Math.max(0, quantidade)); }
-    public boolean estaVivo() { return vida > 0; }
-    private boolean defendendo = false;
-    public void defender(){
-        this.defendendo = true;
+
+    public void curar(int quantidade) {
+        vida = Math.min(vidaMaxima, vida + Math.max(0, quantidade));
     }
+
+    public boolean estaVivo() {
+        return vida > 0;
+    }
+
+    private boolean defendendo = false;
+
+    public int defender() {
+        this.defendendo = true;
+        return defesa;
+    }
+
+    private int XpParaProximoNivel() {
+        return 100 * nivel;
+    }
+
     // Pontos de extensão para os desafios
-    public void adicionarExperiencia(int quantidade) { experiencia += Math.max(0, quantidade); }
+    public void adicionarExperiencia(int quantidade) {
+        experiencia += Math.max(0, quantidade);
+
+        if (quantidade > 0) {
+            experiencia += quantidade;
+        }
+            verificarNivel();
+    }
+
+    private void verificarNivel() {
+        while (experiencia >= XpParaProximoNivel()) {
+            experiencia -= XpParaProximoNivel();
+            subirNivel();
+        }
+    }
     public void subirNivel() {
         nivel++;
         ataque += 3;
