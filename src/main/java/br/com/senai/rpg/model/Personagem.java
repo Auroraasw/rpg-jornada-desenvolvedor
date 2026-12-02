@@ -2,7 +2,7 @@ package br.com.senai.rpg.model;
 
 public class Personagem {
     private final String nome;
-    private int vida = 1;
+    private int vida = 100;
     private final int vidaMaxima = 100;
     private int ataque = 18;
     private int defesa = 5;
