@@ -12,10 +12,20 @@ public class Personagem {
 
     public Personagem(String nome) { this.nome = nome; }
 
-    public void receberDano(int dano) { vida = Math.max(0, vida - Math.max(0, dano)); }
+    public void receberDano(int dano) {
+        if(defendendo){
+            vida = Math.max(0, vida - Math.max(0, dano - defesa));
+            defendendo = false;
+        } else {
+            vida = Math.max(0, vida - Math.max(0, dano));
+        }
+    }
     public void curar(int quantidade) { vida = Math.min(vidaMaxima, vida + Math.max(0, quantidade)); }
     public boolean estaVivo() { return vida > 0; }
-
+    private boolean defendendo = false;
+    public void defender(){
+        this.defendendo = true;
+    }
     // Pontos de extensão para os desafios
     public void adicionarExperiencia(int quantidade) { experiencia += Math.max(0, quantidade); }
     public void subirNivel() {
