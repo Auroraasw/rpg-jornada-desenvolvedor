@@ -2,55 +2,60 @@ package br.com.senai.rpg.model;
 
 public class Personagem {
     private final String nome;
-    private int vida;
-    private final int vidaMaxima;
-    private int ataque;
-    private int defesa;
+    private int vida = 100;
+    private final int vidaMaxima = 100;
+    private int ataque = 18;
+    private int defesa = 5;
     private int experiencia = 0;
     private int nivel = 1;
     private int moedas = 0;
 
-    public Personagem(String nome, ClassePersonagem classe) {
+    public Personagem(String nome) {
         this.nome = nome;
-        switch (classe){
-            case AVENTUREIRO:
-                this.vida = 100;
-                this.vidaMaxima = 100;
-                this.ataque = 10;
-                this.defesa = 5;
-                break;
-            case GUERREIRO:
-                this.vida = 120;
-                this.vidaMaxima = 120;
-                this.ataque = 12;
-                this.defesa = 8;
-                break;
-            case MAGO:
-                this.vida = 80;
-                this.vidaMaxima = 80;
-                this.ataque = 15;
-                this.defesa = 3;
-                break;
-            case ARQUEIRO:
-                this.vida = 90;
-                this.vidaMaxima = 90;
-                this.ataque = 14;
-                this.defesa = 4;
-                break;
-            default:
-                throw new IllegalArgumentException("Classe de personagem não suportada");
-        }
-
     }
 
-    public void receberDano(int dano) { vida = Math.max(0, vida - Math.max(0, dano)); }
-    public void curar(int quantidade) { vida = Math.min(vidaMaxima, vida + Math.max(0, quantidade)); }
-    public boolean estaVivo() { return vida > 0; }
+    public void receberDano(int dano) {
+        if (defendendo) {
+            vida = Math.max(0, vida - Math.max(0, dano - defesa));
+            defendendo = false;
+        } else {
+            vida = Math.max(0, vida - Math.max(0, dano));
+        }
+    }
+
+    public void curar(int quantidade) {
+        vida = Math.min(vidaMaxima, vida + Math.max(0, quantidade));
+    }
+
+    public boolean estaVivo() {
+        return vida > 0;
+    }
+
+    private boolean defendendo = false;
+
+    public int defender() {
+        this.defendendo = true;
+        return defesa;
+    }
+
+    private int XpParaProximoNivel() {
+        return 100 * nivel;
+    }
 
     // Pontos de extensão para os desafios
     public void adicionarExperiencia(int quantidade) {
+        experiencia += Math.max(0, quantidade);
+
         if (quantidade > 0) {
             experiencia += quantidade;
+        }
+            verificarNivel();
+    }
+
+    private void verificarNivel() {
+        while (experiencia >= XpParaProximoNivel()) {
+            experiencia -= XpParaProximoNivel();
+            subirNivel();
         }
     }
     public void subirNivel() {
