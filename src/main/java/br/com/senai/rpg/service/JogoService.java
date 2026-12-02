@@ -29,7 +29,8 @@ public class JogoService {
         if (!jogo.getMonstro().estaVivo()) {
             jogo.encerrar("vitória");
             jogo.adicionarHistorico("Você venceu! O Goblin foi derrotado.");
-            // DESAFIO: conceder XP e moedas ao vencer.
+            //desafio, dar experiencia ao matar
+            jogo.getPersonagem().adicionarExperiencia(jogo.getMonstro().getExperienciaRecompensa());
             return;
         }
         turnoDoMonstro(jogo, false);

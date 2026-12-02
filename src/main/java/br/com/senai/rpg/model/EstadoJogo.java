@@ -13,10 +13,15 @@ public class EstadoJogo implements Serializable {
     private String resultado = "";
     private String mensagemInterface = "Escolha sua próxima ação.";
 
+
     public EstadoJogo(String nome) {
-        personagem = new Personagem(nome);
+        this(nome, ClassePersonagem.GUERREIRO);
+    }
+
+    public EstadoJogo(String nome, ClassePersonagem classe) {
+        personagem = new Personagem(nome, classe);
         monstro = new Monstro("Goblin", 65, 12, 30);
-        adicionarHistorico("A aventura começou. Um Goblin apareceu!");
+        adicionarHistorico("A aventura começou (" + classe + "). Um Goblin apareceu!");
     }
 
     public Personagem getPersonagem() { return personagem; }
