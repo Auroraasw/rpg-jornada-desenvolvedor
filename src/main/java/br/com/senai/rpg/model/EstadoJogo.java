@@ -6,7 +6,7 @@ import java.util.List;
 
 public class EstadoJogo implements Serializable {
     private final Personagem personagem;
-    private final Monstro monstro;
+    private Monstro monstro;
     private final Inventario inventario = new Inventario();
     private final List<String> historico = new ArrayList<>();
     private boolean batalhaEncerrada;
