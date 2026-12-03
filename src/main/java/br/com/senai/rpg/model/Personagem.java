@@ -8,7 +8,7 @@ public class Personagem {
     private int defesa = 5;
     private int experiencia = 0;
     private int nivel = 1;
-    private int moedas = 0;
+    private int moedas = 500;
 
     public Personagem(String nome, ClassePersonagem classe) {
         this.nome = nome;
@@ -44,6 +44,14 @@ public class Personagem {
     }
 
     public void receberDano(int dano) { vida = Math.max(0, vida - Math.max(0, dano)); }
+    public void receberDano(int dano, boolean defendendo) {
+        if(defendendo){
+            vida = Math.max(0, vida - Math.max(0, dano - defesa));
+            defendendo = false;
+        } else {
+            vida = Math.max(0, vida - Math.max(0, dano));
+        }
+    }
     public void curar(int quantidade) { vida = Math.min(vidaMaxima, vida + Math.max(0, quantidade)); }
     public boolean estaVivo() { return vida > 0; }
 

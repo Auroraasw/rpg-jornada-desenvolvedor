@@ -32,6 +32,7 @@ public class JogoService {
             //desafio, dar experiencia ao matar
             jogo.getPersonagem().adicionarExperiencia(jogo.getMonstro().getExperienciaRecompensa());
             return;
+
         }
         turnoDoMonstro(jogo, false);
     }
@@ -55,8 +56,14 @@ public class JogoService {
 
     // DESAFIO: implementar consumo de poção, incluindo recuperação de vida.
     private void usarPocao(EstadoJogo jogo) {
-        jogo.setMensagemInterface("O uso de poções ainda precisa ser implementado.");
-        jogo.adicionarHistorico("Você tentou usar uma poção, mas essa mecânica ainda não está pronta.");
+        if (!podeJogar(jogo)) return;
+        if(jogo.getInventario().consumirPocao()) {
+            jogo.getPersonagem().curar(30);
+            jogo.adicionarHistorico("Você usou uma poção e recuperou 30 de vida.");
+        } else {
+            jogo.adicionarHistorico("Você não tem poções para usar!");
+        }
+
     }
 
     // DESAFIO: implementar habilidade conforme a classe do personagem.
@@ -66,7 +73,13 @@ public class JogoService {
 
     // DESAFIO: implementar compra, validar saldo e adicionar poção ao inventário.
     private void comprarPocao(EstadoJogo jogo) {
-        jogo.setMensagemInterface("A loja ainda precisa ser implementada.");
+        if (jogo.getPersonagem().gastarMoedas(10)) {
+            jogo.getInventario().adicionarPocao();
+            jogo.adicionarHistorico("Você comprou uma poção por 10 moedas.");
+        } else {
+            jogo.adicionarHistorico("Você não tem moedas suficientes para comprar uma poção.");
+        }
+
     }
 
     private void turnoDoMonstro(EstadoJogo jogo, boolean defendendo) {
@@ -74,7 +87,7 @@ public class JogoService {
         int dano = jogo.getMonstro().getAtaque();
         if (defendendo) dano = Math.max(1, dano / 2);
         dano = Math.max(0, dano - p.getDefesa());
-        p.receberDano(dano);
+        p.receberDano(dano*2);
         jogo.adicionarHistorico("Goblin causou " + dano + " de dano em " + p.getNome() + ".");
 
     }

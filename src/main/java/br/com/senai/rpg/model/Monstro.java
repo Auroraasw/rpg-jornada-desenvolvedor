@@ -17,9 +17,6 @@ public class Monstro {
 
     public void receberDano(int dano) { vida = Math.max(0, vida - Math.max(0, dano)); }
     public boolean estaVivo() { return vida > 0; }
-    public String getNome() { return nome; }
-    public int getVida() { return vida; }
-    public int getVidaMaxima() { return vidaMaxima; }
     public int getAtaque() { return ataque; }
     public int getExperienciaRecompensa() { return experienciaRecompensa; }
 }
